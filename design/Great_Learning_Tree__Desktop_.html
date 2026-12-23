@@ -1,0 +1,1145 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Great Learning Christmas Tree — 3D Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2627719674d798b8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'great-learning-blue': '#0E39A9',
+        'warm-gold': '#D4A017',
+        'gold-container': '#FEF3C7',
+        'on-gold-container': '#78350F',
+        'light-primary': '#7D1017',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9E2A2B',
+        'light-on-primary-container': '#FFB9B4',
+        'light-secondary': '#276A4B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#ACF2CA',
+        'light-on-secondary-container': '#2D7051',
+        'light-tertiary': '#00464C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F67',
+        'light-on-tertiary-container': '#8FD6DF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F5',
+        'light-on-background': '#1C1B1A',
+        'light-surface': '#FDF8F5',
+        'light-surface-dim': '#DED9D6',
+        'light-surface-bright': '#FDF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F3F0',
+        'light-surface-container': '#F2EDEA',
+        'light-surface-container-high': '#ECE7E4',
+        'light-surface-container-highest': '#E6E2DF',
+        'light-on-surface': '#1C1B1A',
+        'light-surface-variant': '#FCDBD8',
+        'light-on-surface-variant': '#58413F',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBC',
+        'light-inverse-surface': '#32302E',
+        'light-inverse-on-surface': '#F5F0ED',
+        'light-inverse-primary': '#FFB3AE',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"Cabin"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(28, 27, 26, 0.55); }
+    #tree-3d-stage { cursor: grab; }
+    #tree-3d-stage:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Full-Bleed Cozy Holiday Room Stage -->
+  <main class="relative flex-1 w-full min-h-[760px] overflow-hidden flex flex-col justify-between">
+    <!-- Cozy Room 3D Backdrop -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjH6GiOQ-ouvjkAcwg8_UeYULOujY1rOAO37d0hpTjaff-3zDw12fnk4m3-MBtbYzrvWhsI4uSBgAqXBCc4Vt31fUZ4hYfsfaiwXv-tStTEMDwHHSavPp5RQ6eQ11kauWJLtFf3mori7m3ZBvCjV7aTvWlFBtw-tviMjFsw2zSx_sLaIsuIpH2RB3kb_Vbf11-D9PvcPQU82uqCIQJ5E7Xv6VHFQ-vQZajySSEyEcjMjSuIpdLRme8l1igjw" alt="Cozy Great Learning holiday living room with snowy window and warm fireplace" class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none" data-stitch-original-src="d9709f2649ffae27===../../images/cozy_room_desktop.jpg">
+
+    <!-- 3D WebGL Tree Canvas Overlay -->
+    <div id="tree-3d-stage" class="absolute inset-0 z-10">
+      <!-- Projected 3D Ornament Name Tags -->
+      <div id="name-tags-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    </div>
+
+    <!-- Floating Top Bar -->
+    <header class="relative z-20 max-w-6xl w-full mx-auto px-gutter-lg pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md pointer-events-none">
+      <div class="pointer-events-auto inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-md">
+        <div class="w-9 h-9 rounded-full bg-great-learning-blue text-light-on-primary flex items-center justify-center font-title text-title-md shrink-0">
+          <span data-design-text-token="title-md">GL</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Great Learning Christmas Tree</h1>
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span id="wish-count-pill" class="tabular-nums">0 ornaments</span> · <span id="empty-tree-banner">Drag to rotate 360° · No sign-in required</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="pointer-events-auto flex flex-wrap items-center gap-2.5">
+        <button id="copy-link-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant font-label text-label-lg shadow-md hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+          <span id="copy-link-label" data-design-text-token="label-lg">Copy Share Link</span>
+        </button>
+
+        <button id="toggle-spin-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant font-label text-label-lg shadow-md hover:bg-light-surface-container-low">
+          <span id="spin-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+          <span id="spin-label" data-design-text-token="label-lg">Auto-Spin</span>
+        </button>
+
+        <button id="toggle-music-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant font-label text-label-lg shadow-md hover:bg-light-surface-container-low">
+          <span id="music-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">music_note</span>
+          <span id="music-label" data-design-text-token="label-lg">Music</span>
+        </button>
+
+        <button id="admin-btn" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant font-label text-label-lg shadow-md hover:bg-light-surface-container-low">
+          <span id="admin-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span id="admin-label" data-design-text-token="label-lg">Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Bottom CTA -->
+    <footer class="relative z-20 max-w-6xl w-full mx-auto px-gutter-lg pb-gutter-lg flex flex-col items-center pointer-events-none">
+      <div class="pointer-events-auto flex items-center gap-3">
+        <a href="../hang-wish-desktop/HangAWishDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-lg hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+          <span data-design-text-token="label-lg">Hang a Wish</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Wish Detail Modal -->
+  <dialog id="wish-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-wish-title" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 shadow-xl max-w-md w-full text-light-on-surface m-auto">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div class="flex items-center gap-3">
+        <div id="modal-ornament-badge" class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0"></div>
+        <div>
+          <h2 id="modal-wish-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md"></h2>
+          <p id="modal-wish-category" class="font-label text-label-sm text-light-secondary mt-0.5" data-design-text-token="label-sm"></p>
+        </div>
+      </div>
+      <button id="modal-close-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="mb-6 bg-light-surface-container-low rounded-md p-4 border border-light-outline-variant">
+      <p id="modal-wish-text" class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg"></p>
+      <p id="modal-wish-meta" class="font-mono text-mono-sm text-light-on-surface-variant mt-3" data-design-text-token="mono-sm"></p>
+    </div>
+
+    <div id="modal-delete-confirm" hidden class="mb-4 flex items-center justify-between gap-3 rounded-lg bg-light-error-container px-4 py-3 border border-light-error">
+      <p class="font-label text-label-lg text-light-on-error-container" data-design-text-token="label-lg">Delete this wish from the tree?</p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="modal-delete-cancel" type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-sm">Cancel</span>
+        </button>
+        <button id="modal-delete-confirm-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">
+          <span data-design-text-token="label-sm">Confirm Delete</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="flex items-center justify-between gap-2 pt-4 border-t border-light-outline-variant">
+      <button id="modal-like-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+        <span id="modal-like-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+        <span id="modal-like-label" class="tabular-nums" data-design-text-token="label-lg">Like Wish</span>
+      </button>
+      <div class="flex items-center gap-2">
+        <button id="modal-delete-btn" hidden type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-error text-light-error font-label text-label-lg hover:bg-light-error-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          <span data-design-text-token="label-lg">Delete</span>
+        </button>
+        <button id="modal-dismiss-btn" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Close</span>
+        </button>
+      </div>
+    </footer>
+  </dialog>
+
+  <!-- Admin Moderation Modal -->
+  <dialog id="admin-modal" aria-labelledby="admin-modal-title" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 shadow-xl max-w-lg w-full text-light-on-surface m-auto">
+    <header class="flex items-center justify-between gap-4 mb-4">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">admin_panel_settings</span>
+        <h2 id="admin-modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Admin Moderation</h2>
+      </div>
+      <button id="admin-close-btn" type="button" aria-label="Close admin dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="admin-unlock-panel" class="flex flex-col gap-3">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Enter the admin passcode to manage and delete wishes on the tree.
+      </p>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Passcode</span>
+        <input id="admin-passcode-input" type="password" placeholder="Enter admin passcode" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-body text-body-lg text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+      </label>
+      <p id="admin-error" hidden role="alert" class="font-label text-label-sm text-light-error" data-design-text-token="label-sm">Incorrect passcode. Please try again.</p>
+      <div class="flex justify-end pt-2">
+        <button id="admin-unlock-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Unlock Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="admin-manage-panel" hidden class="flex flex-col gap-4">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Delete any wish below, or tap an ornament on the tree to remove it directly.
+      </p>
+      <div id="admin-wishes-list" class="max-h-72 overflow-y-auto flex flex-col gap-2.5 pr-1"></div>
+      <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+        <button id="admin-lock-btn" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Exit Admin Mode</span>
+        </button>
+        <button id="admin-done-btn" type="button" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Done</span>
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const ORNAMENT_META = {
+        star: { color: 0xD4A017, label: "Golden Star", icon: "star", bg: "bg-gold-container text-on-gold-container" },
+        bauble: { color: 0xB8293D, label: "Crimson Bauble", icon: "circle", bg: "bg-light-surface-variant text-light-primary" },
+        emerald: { color: 0x166534, label: "Emerald Bauble", icon: "circle", bg: "bg-light-tertiary-container text-light-on-tertiary-container" },
+        bell: { color: 0xEAB308, label: "Holly Brass Bell", icon: "notifications", bg: "bg-gold-container text-on-gold-container" },
+        snowflake: { color: 0x0E39A9, label: "GL Sapphire Globe", icon: "ac_unit", bg: "bg-light-secondary-container text-light-on-secondary-container" },
+        gingerbread: { color: 0xB45309, label: "Gingerbread Cookie", icon: "cookie", bg: "bg-gold-container text-on-gold-container" },
+        heart: { color: 0xC85A32, label: "Glazed Spice Heart", icon: "favorite", bg: "bg-light-surface-variant text-light-primary" },
+        candy: { color: 0x9E2A2B, label: "Candy Cane", icon: "celebration", bg: "bg-light-surface-variant text-light-primary" },
+        stocking: { color: 0x9E2A2B, label: "Festive Stocking", icon: "redeem", bg: "bg-light-surface-variant text-light-primary" }
+      };
+
+      // Starts bare (0 ornaments) until people add their wishes one by one
+      let wishes = [];
+      try {
+        const saved = localStorage.getItem("gl_christmas_wishes_v3");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) wishes = parsed;
+        }
+      } catch (e) {}
+
+      let activeWishId = null;
+      let autoSpin = true;
+      let isAdmin = false;
+      let rebuildOrnamentsFn = null;
+
+      const stage = document.getElementById("tree-3d-stage");
+      const tagsLayer = document.getElementById("name-tags-layer");
+      const countPill = document.getElementById("wish-count-pill");
+      const emptyBanner = document.getElementById("empty-tree-banner");
+      const modal = document.getElementById("wish-modal");
+      const adminModal = document.getElementById("admin-modal");
+
+      function saveWishes() {
+        try { localStorage.setItem("gl_christmas_wishes_v3", JSON.stringify(wishes)); } catch (e) {}
+      }
+
+      function updateStatusUI() {
+        const n = wishes.length;
+        countPill.textContent = n === 1 ? "1 ornament" : n + " ornaments";
+        emptyBanner.textContent = n === 0
+          ? "Drag 360° to rotate · Be the first to hang a wish!"
+          : "Drag 360° to rotate · Tap any ornament to read & like";
+      }
+
+      function deleteWishById(id) {
+        wishes = wishes.filter((w) => w.id !== id);
+        saveWishes();
+        updateStatusUI();
+        if (typeof rebuildOrnamentsFn === "function") rebuildOrnamentsFn();
+        renderAdminList();
+      }
+
+      function renderAdminList() {
+        const listEl = document.getElementById("admin-wishes-list");
+        if (!listEl) return;
+        listEl.innerHTML = "";
+        if (wishes.length === 0) {
+          listEl.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant py-4 text-center">No wishes on the tree yet.</p>';
+          return;
+        }
+        wishes.forEach((wish) => {
+          const meta = ORNAMENT_META[wish.ornament] || ORNAMENT_META.bauble;
+          const row = document.createElement("div");
+          row.className = "flex items-start justify-between gap-3 p-3 rounded-lg bg-light-surface-container-low border border-light-outline-variant";
+          const info = document.createElement("div");
+          info.className = "min-w-0 flex-1";
+          info.innerHTML =
+            '<p class="font-title text-title-md text-light-on-surface truncate">' + wish.name + ' <span class="font-label text-label-sm text-light-secondary">· ' + meta.label + '</span></p>' +
+            '<p class="font-body text-body-md text-light-on-surface-variant line-clamp-2 mt-0.5">' + wish.text + '</p>';
+          const actions = document.createElement("div");
+          actions.className = "shrink-0 flex items-center gap-1.5";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-light-error text-light-error font-label text-label-sm hover:bg-light-error-container";
+          delBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span><span>Delete</span>';
+          delBtn.addEventListener("click", () => {
+            actions.innerHTML = "";
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-high";
+            cancelBtn.textContent = "Cancel";
+            cancelBtn.addEventListener("click", () => renderAdminList());
+            const confirmBtn = document.createElement("button");
+            confirmBtn.type = "button";
+            confirmBtn.className = "px-3 py-1.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm";
+            confirmBtn.textContent = "Confirm";
+            confirmBtn.addEventListener("click", () => deleteWishById(wish.id));
+            actions.appendChild(cancelBtn);
+            actions.appendChild(confirmBtn);
+          });
+          actions.appendChild(delBtn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          listEl.appendChild(row);
+        });
+      }
+
+      function updateAdminUI() {
+        const btn = document.getElementById("admin-btn");
+        const label = document.getElementById("admin-label");
+        label.textContent = isAdmin ? "Admin On" : "Admin";
+        btn.className = isAdmin
+          ? "shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-md"
+          : "shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant font-label text-label-lg shadow-md hover:bg-light-surface-container-low";
+        document.getElementById("admin-unlock-panel").hidden = isAdmin;
+        document.getElementById("admin-manage-panel").hidden = !isAdmin;
+      }
+
+      document.getElementById("admin-btn").addEventListener("click", () => {
+        updateAdminUI();
+        if (isAdmin) renderAdminList();
+        if (typeof adminModal.showModal === "function") adminModal.showModal();
+      });
+      document.getElementById("admin-close-btn").addEventListener("click", () => adminModal.close());
+      document.getElementById("admin-done-btn").addEventListener("click", () => adminModal.close());
+      document.getElementById("admin-lock-btn").addEventListener("click", () => {
+        isAdmin = false;
+        updateAdminUI();
+        adminModal.close();
+      });
+      document.getElementById("admin-unlock-btn").addEventListener("click", () => {
+        const code = document.getElementById("admin-passcode-input").value.trim();
+        const err = document.getElementById("admin-error");
+        if (code === "GLHR2026") {
+          err.hidden = true;
+          isAdmin = true;
+          document.getElementById("admin-passcode-input").value = "";
+          updateAdminUI();
+          renderAdminList();
+        } else {
+          err.hidden = false;
+        }
+      });
+
+      function openWishModal(id) {
+        const wish = wishes.find((w) => w.id === id);
+        if (!wish) return;
+        activeWishId = id;
+        const meta = ORNAMENT_META[wish.ornament] || ORNAMENT_META.bauble;
+        const badge = document.getElementById("modal-ornament-badge");
+        badge.className = "w-12 h-12 rounded-full " + meta.bg + " flex items-center justify-center shrink-0";
+        badge.innerHTML = '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">' + meta.icon + '</span>';
+        document.getElementById("modal-wish-title").textContent = wish.name;
+        document.getElementById("modal-wish-category").textContent = wish.categoryLabel + (wish.team ? " · " + wish.team : "");
+        document.getElementById("modal-wish-text").textContent = "“" + wish.text + "”";
+        document.getElementById("modal-wish-meta").textContent = meta.label + " · Hung " + wish.date;
+        document.getElementById("modal-delete-btn").hidden = !isAdmin;
+        document.getElementById("modal-delete-confirm").hidden = true;
+        updateModalLikeButton(wish);
+        if (typeof modal.showModal === "function") modal.showModal();
+      }
+
+      function updateModalLikeButton(wish) {
+        const btn = document.getElementById("modal-like-btn");
+        const icon = document.getElementById("modal-like-icon");
+        const label = document.getElementById("modal-like-label");
+        label.textContent = (wish.liked ? "Liked (" : "Like Wish (") + wish.likes + ")";
+        icon.style.fontVariationSettings = wish.liked ? "'FILL' 1" : "'FILL' 0";
+        btn.className = wish.liked
+          ? "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg"
+          : "inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container";
+      }
+
+      document.getElementById("modal-like-btn").addEventListener("click", () => {
+        const wish = wishes.find((w) => w.id === activeWishId);
+        if (!wish) return;
+        wish.liked = !wish.liked;
+        wish.likes += wish.liked ? 1 : -1;
+        saveWishes();
+        updateModalLikeButton(wish);
+      });
+
+      document.getElementById("modal-delete-btn").addEventListener("click", () => {
+        if (!isAdmin || activeWishId === null) return;
+        document.getElementById("modal-delete-confirm").hidden = false;
+      });
+      document.getElementById("modal-delete-cancel").addEventListener("click", () => {
+        document.getElementById("modal-delete-confirm").hidden = true;
+      });
+      document.getElementById("modal-delete-confirm-btn").addEventListener("click", () => {
+        if (!isAdmin || activeWishId === null) return;
+        deleteWishById(activeWishId);
+        activeWishId = null;
+        document.getElementById("modal-delete-confirm").hidden = true;
+        modal.close();
+      });
+
+      document.getElementById("modal-close-btn").addEventListener("click", () => modal.close());
+      document.getElementById("modal-dismiss-btn").addEventListener("click", () => modal.close());
+
+      // Soft circular sprite texture for golden sparkles & rug shadow
+      function createSoftSpriteTexture(innerAlpha) {
+        const c = document.createElement("canvas");
+        c.width = 64;
+        c.height = 64;
+        const ctx = c.getContext("2d");
+        const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+        g.addColorStop(0, "rgba(255,255,255," + innerAlpha + ")");
+        g.addColorStop(0.45, "rgba(255,255,255,0.82)");
+        g.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 64, 64);
+        return new THREE.CanvasTexture(c);
+      }
+
+      // Feathery evergreen pine-needle cluster sprite texture
+      function createPineSprigTexture() {
+        const c = document.createElement("canvas");
+        c.width = 64;
+        c.height = 64;
+        const ctx = c.getContext("2d");
+        ctx.translate(32, 32);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineCap = "round";
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * Math.PI * 2 + (i % 2) * 0.15;
+          const len = 14 + (i % 3) * 6;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+          ctx.stroke();
+        }
+        return new THREE.CanvasTexture(c);
+      }
+
+      // 5-Pointed 3D Star Geometry
+      function createStarGeometry(outerR, innerR, depth) {
+        const shape = new THREE.Shape();
+        const pts = 10;
+        for (let i = 0; i < pts; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i / pts) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = -Math.sin(a) * r;
+          if (i === 0) shape.moveTo(x, y);
+          else shape.lineTo(x, y);
+        }
+        shape.closePath();
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: depth,
+          bevelEnabled: true,
+          bevelThickness: 0.04,
+          bevelSize: 0.035,
+          bevelSegments: 2
+        });
+        geo.center();
+        return geo;
+      }
+
+      // Lush 3D Christmas Tree Grounded on the Cozy Rug
+      function init3DTree() {
+        if (typeof THREE === "undefined") return;
+        const width = stage.clientWidth || 1280;
+        const height = stage.clientHeight || 1024;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+        camera.position.set(0, 2.3, 10.4);
+        camera.lookAt(0, 0.35, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        stage.insertBefore(renderer.domElement, stage.firstChild);
+
+        // Warm Hearth & Window Lighting
+        scene.add(new THREE.AmbientLight(0xFFF3E0, 0.72));
+        const hearthLight = new THREE.PointLight(0xFF9E44, 1.8, 16);
+        hearthLight.position.set(4.5, 2.2, 3.8);
+        scene.add(hearthLight);
+
+        const windowLight = new THREE.DirectionalLight(0xB3D4FC, 0.85);
+        windowLight.position.set(-5, 5, 3);
+        scene.add(windowLight);
+
+        const starLight = new THREE.PointLight(0xFFD54F, 1.7, 7);
+        starLight.position.set(0.18, 3.3, 0.5);
+        scene.add(starLight);
+
+        // Position treeGroup directly over the center of the round green rug
+        const treeGroup = new THREE.Group();
+        treeGroup.position.set(0.18, -0.36, 0);
+        scene.add(treeGroup);
+
+        // Soft Radial Contact Shadow on the Rug
+        const shadowDisc = new THREE.Mesh(
+          new THREE.PlaneGeometry(4.4, 4.4),
+          new THREE.MeshBasicMaterial({
+            map: createSoftSpriteTexture(0.72),
+            color: 0x040B06,
+            transparent: true,
+            depthWrite: false
+          })
+        );
+        shadowDisc.rotation.x = -Math.PI / 2;
+        shadowDisc.position.y = -1.77;
+        treeGroup.add(shadowDisc);
+
+        // Textured Bark Trunk visibly seated on the rug
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22, 0.34, 1.28, 16),
+          new THREE.MeshStandardMaterial({ color: 0x4A2E1F, roughness: 0.95 })
+        );
+        trunk.position.y = -1.14;
+        treeGroup.add(trunk);
+
+        // Procedural Pine-Needle Foliage Texture for realistic evergreen boughs
+        function createPineFoliageTexture() {
+          const c = document.createElement("canvas");
+          c.width = 256;
+          c.height = 256;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#0B4224";
+          ctx.fillRect(0, 0, 256, 256);
+          const shades = ["#072E18", "#0E522D", "#146B3B", "#1A7D46", "#09381E"];
+          for (let i = 0; i < 2400; i++) {
+            const x = Math.random() * 256;
+            const y = Math.random() * 256;
+            const len = 6 + Math.random() * 10;
+            const a = (Math.random() - 0.5) * 0.7 + Math.PI / 2;
+            ctx.strokeStyle = shades[i % shades.length];
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+            ctx.stroke();
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(3, 2);
+          return tex;
+        }
+
+        const pineTex = createPineFoliageTexture();
+        const boughColors = [0x0D4B29, 0x115932, 0x15683B];
+
+        // 9 Overlapping Sculpted Evergreen Bough Tiers (lifted slightly so trunk, gifts, and train show clearly)
+        const tierCount = 9;
+        for (let tIdx = 0; tIdx < tierCount; tIdx++) {
+          const t = tIdx / (tierCount - 1);
+          const r = (1 - t * 0.84) * 1.66;
+          const h = 1.0 - t * 0.4;
+          const y = -0.5 + t * 3.45;
+
+          const geo = new THREE.ConeGeometry(r, h, 36, 4, false);
+          const pos = geo.attributes.position;
+          for (let v = 0; v < pos.count; v++) {
+            const vx = pos.getX(v);
+            const vy = pos.getY(v);
+            const vz = pos.getZ(v);
+            const dist = Math.sqrt(vx * vx + vz * vz);
+            if (dist > 0.05) {
+              const ang = Math.atan2(vz, vx);
+              const wave = 1 + 0.09 * Math.sin(ang * (10 - Math.floor(t * 4)) + tIdx * 1.4);
+              const droop = (dist / r) * 0.13;
+              pos.setXYZ(v, vx * wave, vy - droop, vz * wave);
+            }
+          }
+          geo.computeVertexNormals();
+
+          const tierMesh = new THREE.Mesh(
+            geo,
+            new THREE.MeshStandardMaterial({
+              map: pineTex,
+              color: boughColors[tIdx % boughColors.length],
+              roughness: 0.9,
+              metalness: 0.02
+            })
+          );
+          tierMesh.position.y = y;
+          treeGroup.add(tierMesh);
+        }
+
+        // Glowing 5-Pointed 3D Star Topper
+        const topper = new THREE.Mesh(
+          createStarGeometry(0.36, 0.16, 0.09),
+          new THREE.MeshStandardMaterial({
+            color: 0xFFE082,
+            emissive: 0xE6A817,
+            emissiveIntensity: 0.95,
+            metalness: 0.35,
+            roughness: 0.2
+          })
+        );
+        topper.position.y = 3.36;
+        treeGroup.add(topper);
+
+        const starHalo = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: createSoftSpriteTexture(0.85),
+            color: 0xFFE082,
+            transparent: true,
+            opacity: 0.65,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        starHalo.position.y = 3.36;
+        starHalo.scale.set(1.25, 1.25, 1);
+        treeGroup.add(starHalo);
+
+        // Warm Twinkling Fairy Lights nestled along the pine boughs
+        const fairyLights = [];
+        const bulbGeo = new THREE.SphereGeometry(0.036, 8, 8);
+        for (let i = 0; i < 64; i++) {
+          const t = i / 63;
+          const y = -0.68 + t * 3.72;
+          const radius = (1 - t * 0.85) * 1.72;
+          const angle = t * Math.PI * 11;
+          const bulb = new THREE.Mesh(
+            bulbGeo,
+            new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xFFF3C4 : 0xFBBF24 })
+          );
+          bulb.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+          bulb.userData.phase = i * 0.38;
+          treeGroup.add(bulb);
+          fairyLights.push(bulb);
+        }
+
+        // Subtle Golden Spiral Sparkle Trail
+        const sparkleCount = 140;
+        const sparklePos = new Float32Array(sparkleCount * 3);
+        for (let i = 0; i < sparkleCount; i++) {
+          const t = i / (sparkleCount - 1);
+          const y = -0.68 + t * 3.85;
+          const radius = (1 - t * 0.86) * 1.8 + (Math.random() - 0.5) * 0.08;
+          const angle = t * Math.PI * 7.5 + (Math.random() - 0.5) * 0.16;
+          sparklePos[i * 3] = Math.cos(angle) * radius;
+          sparklePos[i * 3 + 1] = y;
+          sparklePos[i * 3 + 2] = Math.sin(angle) * radius;
+        }
+        const sparkleGeo = new THREE.BufferGeometry();
+        sparkleGeo.setAttribute("position", new THREE.BufferAttribute(sparklePos, 3));
+        const sparkleMat = new THREE.PointsMaterial({
+          size: 0.1,
+          map: createSoftSpriteTexture(1.0),
+          color: 0xFFE58F,
+          transparent: true,
+          opacity: 0.8,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        treeGroup.add(new THREE.Points(sparkleGeo, sparkleMat));
+
+        // Detailed Realistic 3D Steam Train + Wooden Track on the Rug
+        const trainGroup = new THREE.Group();
+        trainGroup.position.y = -1.75;
+        treeGroup.add(trainGroup);
+
+        const trackRadius = 1.66;
+        const railMat = new THREE.MeshStandardMaterial({ color: 0x7A4E2D, metalness: 0.35, roughness: 0.55 });
+        const outerRail = new THREE.Mesh(new THREE.TorusGeometry(trackRadius + 0.065, 0.018, 8, 72), railMat);
+        outerRail.rotation.x = Math.PI / 2;
+        const innerRail = new THREE.Mesh(new THREE.TorusGeometry(trackRadius - 0.065, 0.018, 8, 72), railMat);
+        innerRail.rotation.x = Math.PI / 2;
+        trainGroup.add(outerRail, innerRail);
+
+        const tieMat = new THREE.MeshStandardMaterial({ color: 0x4A2E1B, roughness: 0.88 });
+        const tieGeo = new THREE.BoxGeometry(0.2, 0.022, 0.048);
+        for (let i = 0; i < 42; i++) {
+          const a = (i / 42) * Math.PI * 2;
+          const tie = new THREE.Mesh(tieGeo, tieMat);
+          tie.position.set(Math.cos(a) * trackRadius, -0.008, Math.sin(a) * trackRadius);
+          tie.rotation.y = -a;
+          trainGroup.add(tie);
+        }
+
+        const wheelGeo = new THREE.CylinderGeometry(0.042, 0.042, 0.19, 14);
+        wheelGeo.rotateX(Math.PI / 2);
+        const wheelMat = new THREE.MeshStandardMaterial({ color: 0x262626, metalness: 0.6, roughness: 0.35 });
+        const rimMat = new THREE.MeshStandardMaterial({ color: 0xD4A017, metalness: 0.7, roughness: 0.25 });
+
+        function addWheels(car, xs) {
+          xs.forEach((wx) => {
+            const w = new THREE.Mesh(wheelGeo, wheelMat);
+            w.position.set(wx, 0.042, 0);
+            const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.2, 10), rimMat);
+            hub.rotation.x = Math.PI / 2;
+            hub.position.set(wx, 0.042, 0);
+            car.add(w, hub);
+          });
+        }
+
+        // Realistic Steam Locomotive
+        const loco = new THREE.Group();
+        const chassis = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42, 0.05, 0.16),
+          new THREE.MeshStandardMaterial({ color: 0x1F1F1F, roughness: 0.6 })
+        );
+        chassis.position.y = 0.065;
+        const boiler = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.075, 0.075, 0.25, 16),
+          new THREE.MeshStandardMaterial({ color: 0x9E2A2B, metalness: 0.3, roughness: 0.4 })
+        );
+        boiler.rotation.z = Math.PI / 2;
+        boiler.position.set(0.05, 0.145, 0);
+
+        const goldBand = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.079, 0.079, 0.025, 16),
+          rimMat
+        );
+        goldBand.rotation.z = Math.PI / 2;
+        goldBand.position.set(0.08, 0.145, 0);
+
+        const cab = new THREE.Mesh(
+          new THREE.BoxGeometry(0.15, 0.19, 0.17),
+          new THREE.MeshStandardMaterial({ color: 0x14532D, roughness: 0.45 })
+        );
+        cab.position.set(-0.12, 0.18, 0);
+        const cabRoof = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.025, 0.19),
+          new THREE.MeshStandardMaterial({ color: 0xD4A017, metalness: 0.5, roughness: 0.3 })
+        );
+        cabRoof.position.set(-0.12, 0.285, 0);
+
+        const smokestack = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.034, 0.022, 0.11, 12),
+          new THREE.MeshStandardMaterial({ color: 0x262626, metalness: 0.5, roughness: 0.4 })
+        );
+        smokestack.position.set(0.12, 0.24, 0);
+
+        const headlamp = new THREE.Mesh(
+          new THREE.SphereGeometry(0.026, 10, 10),
+          new THREE.MeshBasicMaterial({ color: 0xFFF3C4 })
+        );
+        headlamp.position.set(0.185, 0.155, 0);
+
+        const cowcatcher = new THREE.Mesh(
+          new THREE.ConeGeometry(0.085, 0.11, 4),
+          rimMat
+        );
+        cowcatcher.rotation.z = -Math.PI / 2;
+        cowcatcher.rotation.x = Math.PI / 4;
+        cowcatcher.position.set(0.22, 0.06, 0);
+
+        loco.add(chassis, boiler, goldBand, cab, cabRoof, smokestack, headlamp, cowcatcher);
+        addWheels(loco, [-0.14, 0, 0.13]);
+
+        // Gentle rising steam puffs from smokestack
+        const steamPuffs = [];
+        const steamTex = createSoftSpriteTexture(0.7);
+        for (let s = 0; s < 5; s++) {
+          const puff = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: steamTex, color: 0xF8FAFC, transparent: true, opacity: 0.5 })
+          );
+          puff.userData.offset = s / 5;
+          loco.add(puff);
+          steamPuffs.push(puff);
+        }
+
+        // Tender & Festive Gift Car
+        function createCargoCar(bodyColor, cargoColor, hasMiniTree) {
+          const car = new THREE.Group();
+          const base = new THREE.Mesh(
+            new THREE.BoxGeometry(0.34, 0.11, 0.16),
+            new THREE.MeshStandardMaterial({ color: bodyColor, roughness: 0.45 })
+          );
+          base.position.y = 0.11;
+          const trim = new THREE.Mesh(
+            new THREE.BoxGeometry(0.35, 0.025, 0.17),
+            rimMat
+          );
+          trim.position.y = 0.165;
+          car.add(base, trim);
+
+          if (hasMiniTree) {
+            const miniTree = new THREE.Mesh(
+              new THREE.ConeGeometry(0.065, 0.16, 12),
+              new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.8 })
+            );
+            miniTree.position.set(0, 0.24, 0);
+            car.add(miniTree);
+          } else {
+            const parcel1 = new THREE.Mesh(
+              new THREE.BoxGeometry(0.11, 0.09, 0.11),
+              new THREE.MeshStandardMaterial({ color: cargoColor, roughness: 0.5 })
+            );
+            parcel1.position.set(-0.06, 0.2, 0);
+            const parcel2 = new THREE.Mesh(
+              new THREE.BoxGeometry(0.09, 0.07, 0.09),
+              new THREE.MeshStandardMaterial({ color: 0xB8293D, roughness: 0.5 })
+            );
+            parcel2.position.set(0.07, 0.19, 0);
+            car.add(parcel1, parcel2);
+          }
+          addWheels(car, [-0.1, 0.1]);
+          return car;
+        }
+
+        const trainCars = [
+          loco,
+          createCargoCar(0x14532D, 0xD4A017, false),
+          createCargoCar(0x9E2A2B, 0xFEF3C7, true)
+        ];
+        trainCars.forEach((c) => trainGroup.add(c));
+
+        // Cluster of Wrapped Christmas Gifts around the base of the tree
+        function addGift(x, z, w, h, d, boxColor, ribbonColor, rotY) {
+          const g = new THREE.Group();
+          g.position.set(x, -1.78 + h / 2, z);
+          g.rotation.y = rotY;
+          const box = new THREE.Mesh(
+            new THREE.BoxGeometry(w, h, d),
+            new THREE.MeshStandardMaterial({ color: boxColor, roughness: 0.55 })
+          );
+          const r1 = new THREE.Mesh(
+            new THREE.BoxGeometry(w + 0.015, h + 0.012, w * 0.18),
+            new THREE.MeshStandardMaterial({ color: ribbonColor, roughness: 0.35 })
+          );
+          const r2 = new THREE.Mesh(
+            new THREE.BoxGeometry(d * 0.18, h + 0.012, d + 0.015),
+            new THREE.MeshStandardMaterial({ color: ribbonColor, roughness: 0.35 })
+          );
+          const bow = new THREE.Mesh(
+            new THREE.TorusGeometry(w * 0.14, 0.02, 8, 14),
+            new THREE.MeshStandardMaterial({ color: ribbonColor, roughness: 0.35 })
+          );
+          bow.rotation.x = Math.PI / 2;
+          bow.position.y = h / 2 + 0.018;
+          g.add(box, r1, r2, bow);
+          treeGroup.add(g);
+        }
+
+        addGift(-0.62, 0.92, 0.34, 0.28, 0.34, 0xE6C7A8, 0xB8293D, 0.35);
+        addGift(-0.98, 0.52, 0.26, 0.22, 0.26, 0x9E2A2B, 0xD4A017, -0.4);
+        addGift(0.68, 0.85, 0.32, 0.24, 0.28, 0x0E39A9, 0xFEF3C7, -0.25);
+        addGift(0.95, 0.38, 0.24, 0.32, 0.24, 0x166534, 0xD4A017, 0.5);
+        addGift(-0.22, 1.08, 0.22, 0.18, 0.22, 0xD4A017, 0x9E2A2B, 0.15);
+        addGift(0.32, -0.92, 0.3, 0.26, 0.3, 0xB8293D, 0xFEF3C7, 0.7);
+
+        // Render Added Ornaments + Floating Name Tags
+        let ornamentMeshes = [];
+        let tagEls = [];
+
+        function buildOrnaments() {
+          ornamentMeshes.forEach((m) => treeGroup.remove(m));
+          ornamentMeshes = [];
+          tagsLayer.innerHTML = "";
+          tagEls = [];
+
+          wishes.forEach((wish) => {
+            const meta = ORNAMENT_META[wish.ornament] || ORNAMENT_META.bauble;
+            const group = new THREE.Group();
+            group.position.set(wish.px, wish.py, wish.pz);
+
+            const mat = new THREE.MeshStandardMaterial({
+              color: meta.color,
+              metalness: 0.55,
+              roughness: 0.2,
+              emissive: meta.color,
+              emissiveIntensity: 0.3
+            });
+
+            let mesh;
+            if (wish.ornament === "star") {
+              mesh = new THREE.Mesh(createStarGeometry(0.17, 0.08, 0.05), mat);
+            } else if (wish.ornament === "bell") {
+              mesh = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.24, 16), mat);
+            } else if (wish.ornament === "snowflake") {
+              mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.15, 0), mat);
+            } else {
+              mesh = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 20), mat);
+            }
+            group.add(mesh);
+
+            const cap = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.045, 0.045, 0.05, 10),
+              new THREE.MeshStandardMaterial({ color: 0xD4A017, metalness: 0.8, roughness: 0.2 })
+            );
+            cap.position.y = 0.16;
+            group.add(cap);
+
+            group.userData.wish = wish;
+            treeGroup.add(group);
+            ornamentMeshes.push(group);
+
+            const tag = document.createElement("button");
+            tag.type = "button";
+            tag.className = "pointer-events-auto absolute -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-sm font-label text-label-sm text-light-on-surface whitespace-nowrap hover:bg-light-surface-variant";
+            tag.textContent = wish.name.split(" ")[0] + " · " + wish.likes + " ♥";
+            tag.addEventListener("click", () => openWishModal(wish.id));
+            tagsLayer.appendChild(tag);
+            tagEls.push({ el: tag, group });
+          });
+        }
+
+        rebuildOrnamentsFn = buildOrnaments;
+        buildOrnaments();
+
+        // Drag to 3D Rotate & Raycast Click
+        let isDragging = false;
+        let dragMoved = false;
+        let prevX = 0;
+        let prevY = 0;
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
+        stage.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          dragMoved = false;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+        window.addEventListener("pointerup", () => { isDragging = false; });
+        stage.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) dragMoved = true;
+          treeGroup.rotation.y += dx * 0.01;
+          camera.position.y = Math.max(1.2, Math.min(3.2, camera.position.y - dy * 0.01));
+          camera.lookAt(0, 0.35, 0);
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        stage.addEventListener("click", (e) => {
+          if (dragMoved) return;
+          const rect = renderer.domElement.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          const targets = ornamentMeshes.map((g) => g.children[0]);
+          const hits = raycaster.intersectObjects(targets, false);
+          if (hits.length > 0) {
+            openWishModal(hits[0].object.parent.userData.wish.id);
+          }
+        });
+
+        let clock = 0;
+        const tempV = new THREE.Vector3();
+        function animate() {
+          requestAnimationFrame(animate);
+          clock += 0.02;
+          if (autoSpin && !isDragging) treeGroup.rotation.y += 0.0032;
+          topper.rotation.y += 0.018;
+          starHalo.scale.setScalar(1.2 + 0.14 * Math.sin(clock * 2.4));
+
+          fairyLights.forEach((b) => {
+            const s = 0.8 + 0.35 * Math.sin(clock * 2.2 + b.userData.phase);
+            b.scale.set(s, s, s);
+          });
+
+          // Animate 3-car holiday train smoothly around the wooden track
+          const baseAngle = clock * 0.42;
+          trainCars.forEach((car, idx) => {
+            const a = baseAngle - idx * 0.25;
+            car.position.set(Math.cos(a) * trackRadius, 0.01, Math.sin(a) * trackRadius);
+            car.rotation.y = -a + Math.PI / 2;
+          });
+
+          // Animate rising steam puffs from the locomotive smokestack
+          steamPuffs.forEach((puff) => {
+            const life = (clock * 0.35 + puff.userData.offset) % 1;
+            puff.position.set(0.12 - life * 0.18, 0.31 + life * 0.32, 0);
+            const ps = 0.06 + life * 0.12;
+            puff.scale.set(ps, ps, 1);
+            puff.material.opacity = (1 - life) * 0.48;
+          });
+
+          sparkleMat.opacity = 0.65 + 0.22 * Math.sin(clock * 2.5);
+
+          // Project 3D ornament positions to 2D name tags
+          const w = stage.clientWidth;
+          const h = stage.clientHeight;
+          tagEls.forEach(({ el, group }) => {
+            group.getWorldPosition(tempV);
+            const isFront = tempV.z > -0.2;
+            tempV.project(camera);
+            el.style.left = ((tempV.x * 0.5 + 0.5) * w) + "px";
+            el.style.top = ((-tempV.y * 0.5 + 0.5) * h + 16) + "px";
+            el.style.opacity = isFront ? "1" : "0.25";
+          });
+
+          renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener("resize", () => {
+          const w = stage.clientWidth;
+          const h = stage.clientHeight;
+          if (w > 0 && h > 0) {
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          }
+        });
+      }
+
+      // Cozy Holiday Music Box (Web Audio API — no external audio files needed)
+      let audioCtx = null;
+      let musicPlaying = false;
+      let musicTimer = null;
+      let noteIdx = 0;
+      const melody = [
+        [392.0, 0.45], [523.25, 0.45], [523.25, 0.22], [587.33, 0.22], [523.25, 0.22], [493.88, 0.22],
+        [440.0, 0.45], [440.0, 0.45], [440.0, 0.45],
+        [587.33, 0.45], [587.33, 0.22], [659.25, 0.22], [587.33, 0.22], [523.25, 0.22],
+        [493.88, 0.45], [392.0, 0.45], [392.0, 0.45],
+        [659.25, 0.45], [659.25, 0.22], [698.46, 0.22], [659.25, 0.22], [587.33, 0.22],
+        [523.25, 0.45], [440.0, 0.45], [392.0, 0.22], [392.0, 0.22],
+        [440.0, 0.45], [587.33, 0.45], [493.88, 0.45], [523.25, 0.9]
+      ];
+
+      function playNextNote() {
+        if (!musicPlaying || !audioCtx) return;
+        const [freq, dur] = melody[noteIdx % melody.length];
+        noteIdx++;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 0.95);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+        musicTimer = setTimeout(playNextNote, dur * 1000);
+      }
+
+      function setMusicState(on) {
+        musicPlaying = on;
+        const icon = document.getElementById("music-icon");
+        const label = document.getElementById("music-label");
+        icon.textContent = on ? "volume_up" : "music_off";
+        label.textContent = on ? "Music On" : "Music Off";
+        if (on) {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          clearTimeout(musicTimer);
+          playNextNote();
+        } else {
+          clearTimeout(musicTimer);
+        }
+      }
+
+      document.getElementById("toggle-music-btn").addEventListener("click", () => {
+        setMusicState(!musicPlaying);
+      });
+
+      document.getElementById("toggle-spin-btn").addEventListener("click", () => {
+        autoSpin = !autoSpin;
+        document.getElementById("spin-icon").textContent = autoSpin ? "pause" : "play_arrow";
+        document.getElementById("spin-label").textContent = autoSpin ? "Auto-Spin" : "Paused";
+      });
+
+      document.getElementById("copy-link-btn").addEventListener("click", () => {
+        const label = document.getElementById("copy-link-label");
+        label.textContent = "Link Copied!";
+        setTimeout(() => { label.textContent = "Copy Share Link"; }, 2000);
+      });
+
+      updateStatusUI();
+      init3DTree();
+    })();
+  </script>
+
+
+</body></html>
